@@ -4,17 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El Estafiate | Planta medicinal mexicana</title>
+<title>Estafiate | Enciclopedia Botánica</title>
 
 <style>
-:root {
-  --verde: #315c43;
-  --verde2: #63866a;
-  --claro: #edf3e9;
-  --crema: #faf8ef;
-  --texto: #303c32;
-}
-
 * {
   box-sizing: border-box;
   scroll-behavior: smooth;
@@ -22,32 +14,59 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--crema);
-  color: var(--texto);
+  background: #f1f3e9;
+  color: #26372c;
+  font-family: Georgia, serif;
   line-height: 1.8;
 }
 
+/* PORTADA */
 header {
-  background: var(--verde);
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(rgba(0,30,15,.55),rgba(0,20,10,.75)),
+    url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+  padding: 50px;
   color: white;
-  padding: 35px 8%;
-  text-align: center;
+}
+
+.portada {
+  max-width: 1100px;
+  margin: auto;
+  width: 100%;
 }
 
 header h1 {
-  font-size: 45px;
-  margin-bottom: 5px;
+  font-family: Arial, sans-serif;
+  font-size: clamp(65px,12vw,145px);
+  color: white;
+  font-weight: 900;
+  line-height: 1;
+  margin: 20px 0;
+  text-shadow: 3px 5px 15px black;
 }
 
 header p {
-  font-size: 18px;
+  font-size: 22px;
+  max-width: 700px;
 }
 
+header .cientifico {
+  font-style: italic;
+  font-size: 28px;
+}
+
+/* MENU */
 nav {
-  background: #244633;
-  padding: 14px;
-  text-align: center;
+  background: #173d2a;
+  padding: 18px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -56,675 +75,448 @@ nav {
 nav a {
   color: white;
   text-decoration: none;
-  margin: 0 12px;
-  font-size: 14px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 nav a:hover {
-  color: #c5e2b9;
+  color: #d5b77c;
 }
 
-.portada {
-  padding: 55px 8%;
-  background: var(--claro);
-  text-align: center;
-}
-
-.portada img {
-  width: 100%;
-  max-width: 750px;
-  height: 350px;
-  object-fit: cover;
-  border-radius: 18px;
-}
-
-.portada h2 {
-  color: var(--verde);
-  font-size: 32px;
-}
-
+/* CONTENIDO */
 main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 25px;
+  max-width: 1050px;
+  margin: 45px auto;
+  padding: 15px;
 }
 
 section {
-  padding: 30px;
-  margin: 25px 0;
   background: white;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px #0000000c;
+  padding: 40px;
+  margin-bottom: 35px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #00000010;
+  scroll-margin-top: 90px;
 }
 
 h2 {
-  color: var(--verde);
-  border-bottom: 2px solid #d9e5d6;
-  padding-bottom: 10px;
+  color: #24543a;
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  border-bottom: 3px solid #b9c9ad;
+  padding-bottom: 12px;
 }
 
 h3 {
-  color: var(--verde2);
+  color: #47744e;
 }
 
-.destacado {
-  background: #eaf2e7;
-  border-left: 5px solid var(--verde2);
-  padding: 18px;
-  margin: 20px 0;
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 20px;
 }
 
 .tarjetas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   gap: 18px;
 }
 
 .tarjeta {
-  background: var(--claro);
+  background: #edf3e9;
   padding: 20px;
   border-radius: 12px;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+.aviso {
+  background: #fff4e7;
+  border-left: 5px solid #bc8c45;
+  padding: 20px;
   margin: 20px 0;
 }
 
-th, td {
-  padding: 13px;
-  border: 1px solid #d6dfd3;
-  text-align: left;
-}
-
-th {
-  background: var(--verde);
-  color: white;
-}
-
-tr:nth-child(even) {
-  background: #f0f5ed;
-}
-
 footer {
-  background: #244633;
+  background: #173d2a;
   color: white;
-  padding: 30px;
+  padding: 40px;
   text-align: center;
 }
 
-a {
-  color: #47734e;
-}
-
-@media(max-width:650px) {
-  header h1 { font-size: 32px; }
-  nav { position: static; }
-  nav a {
-    display: inline-block;
-    margin: 5px;
-  }
-  .portada img { height: 230px; }
-  section { padding: 20px; }
-  table { font-size: 13px; }
+@media(max-width:600px) {
+  header { padding: 25px; }
+  section { padding: 23px; }
+  nav { gap: 10px; }
+  nav a { font-size: 11px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>EL ESTAFIATE</h1>
-  <p>Historia, características, usos tradicionales e importancia cultural</p>
-  <p><i>Artemisia ludoviciana</i></p>
+<header id="inicio">
+<div class="portada">
+<p>ENCICLOPEDIA BOTÁNICA · FLORA DE MÉXICO</p>
+<h1>ESTAFIATE</h1>
+<p class="cientifico">Artemisia ludoviciana</p>
+<p>
+Descubre una de las plantas más representativas
+de la herbolaria tradicional mexicana. Conoce
+su origen, características, composición química,
+hábitat e importancia cultural.
+</p>
+</div>
 </header>
 
 <nav>
-  <a href="#inicio">Inicio</a>
-  <a href="#origen">Origen</a>
-  <a href="#caracteristicas">Características</a>
-  <a href="#usos">Usos</a>
-  <a href="#tradicion">Tradición</a>
-  <a href="#ciencia">Ciencia</a>
-  <a href="#cultivo">Cultivo</a>
-  <a href="#precauciones">Precauciones</a>
-  <a href="#fuentes">Fuentes</a>
+<a href="#p1">Inicio</a>
+<a href="#p2">Clasificación</a>
+<a href="#p3">Distribución</a>
+<a href="#p4">Hábitat</a>
+<a href="#p5">Tallo</a>
+<a href="#p6">Hojas</a>
+<a href="#p7">Flores</a>
+<a href="#p8">Semillas</a>
+<a href="#p9">Raíz</a>
+<a href="#p10">Ciclo de vida</a>
+<a href="#p11">Química</a>
+<a href="#p12">Usos</a>
+<a href="#p13">Ciencia</a>
+<a href="#p14">Ecología</a>
+<a href="#p15">Fuentes</a>
 </nav>
-
-<div class="portada" id="inicio">
-  <h2>Una planta con historia en México</h2>
-
-  <img
-  src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Artemisia_ludoviciana.jpg"
-  alt="Planta de estafiate Artemisia ludoviciana"
-  onerror="this.style.display='none'">
-
-  <p>
-  El estafiate es una planta aromática que forma parte
-  de los conocimientos tradicionales de diferentes
-  comunidades mexicanas. Durante generaciones ha sido
-  utilizada en la herbolaria para diversos malestares,
-  especialmente aquellos relacionados con la digestión.
-  </p>
-</div>
 
 <main>
 
-<section>
+<section id="p1">
 <h2>1. ¿Qué es el estafiate?</h2>
-
 <p>
-El estafiate es una planta herbácea aromática conocida
-científicamente como <i>Artemisia ludoviciana</i>.
-Pertenece a la familia Asteraceae, en la que también
-se encuentran plantas como los girasoles, las margaritas
-y otras especies de importancia medicinal y ornamental.
+El estafiate es una planta herbácea aromática
+conocida principalmente en México por sus
+usos tradicionales y sus características
+botánicas. Su nombre científico es
+Artemisia ludoviciana y pertenece a la familia
+Asteraceae.
+</p>
+<p>
+Se distingue por sus hojas de color verde
+grisáceo, sus tallos ramificados y su aroma
+característico. Es una especie que forma parte
+de los conocimientos tradicionales de
+numerosas comunidades.
 </p>
 
-<p>
-Es una especie muy conocida en México debido a su
-presencia en la medicina tradicional. Sus hojas y
-ramas han sido aprovechadas por diferentes comunidades,
-que han transmitido sus conocimientos de generación
-en generación.
-</p>
-
-<p>
-Su aroma es intenso y su sabor es característicamente
-amargo. Estas cualidades han hecho que sea reconocida
-fácilmente por las personas que conocen las plantas
-medicinales.
-</p>
-
-<div class="destacado">
-<strong>Dato importante:</strong>
-El estafiate también recibe nombres como ajenjo del país,
-azumate, istafiate, hierba maestra e incienso verde.
-</div>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Artemisia_ludoviciana.jpg"
+alt="Ejemplar de estafiate">
 </section>
 
-<section id="origen">
-<h2>2. Origen e historia</h2>
-
+<section id="p2">
+<h2>2. Clasificación científica</h2>
+<p>Su clasificación botánica general es:</p>
+<ul>
+<li>Reino: Plantae.</li>
+<li>División: Angiospermas.</li>
+<li>Orden: Asterales.</li>
+<li>Familia: Asteraceae.</li>
+<li>Género: Artemisia.</li>
+<li>Especie: Artemisia ludoviciana.</li>
+</ul>
 <p>
-El estafiate es una especie originaria de América del
-Norte y se encuentra distribuida en distintas regiones
-de México. Su adaptación a diferentes condiciones
-ambientales ha permitido que crezca en diversos
-territorios.
-</p>
-
-<p>
-Su historia está relacionada con los conocimientos
-de los pueblos indígenas. Antes de la llegada de los
-españoles, las comunidades originarias ya conocían
-numerosas plantas y aprovechaban sus características
-para atender necesidades de la vida cotidiana.
-</p>
-
-<p>
-El estafiate aparece relacionado con registros de la
-medicina indígena mexicana, entre ellos documentos
-históricos como el Códice de la Cruz-Badiano.
-Posteriormente, sus aplicaciones continuaron siendo
-transmitidas mediante la tradición oral.
-</p>
-
-<p>
-Con el paso del tiempo, su conocimiento se extendió
-a mercados, hogares y comunidades rurales, donde
-se convirtió en una de las plantas más representativas
-de la herbolaria mexicana.
+El género Artemisia comprende numerosas
+especies aromáticas distribuidas en distintas
+partes del mundo.
 </p>
 </section>
 
-<section id="caracteristicas">
-<h2>3. Características botánicas</h2>
+<section id="p3">
+<h2>3. Distribución geográfica</h2>
+<p>
+El estafiate es originario de América del Norte.
+Se encuentra en México, Estados Unidos y
+Canadá.
+</p>
+<p>
+En México se registra en diferentes estados,
+principalmente en regiones donde existen
+condiciones adecuadas de temperatura,
+suelo y humedad.
+</p>
+<p>
+Puede encontrarse en terrenos abiertos,
+zonas montañosas, pastizales y laderas.
+</p>
+</section>
 
+<section id="p4">
+<h2>4. Hábitat y ambiente</h2>
+<p>
+El estafiate puede desarrollarse en ambientes
+templados y secos, así como en terrenos
+abiertos donde recibe suficiente luz solar.
+</p>
 <div class="tarjetas">
 <div class="tarjeta">
-<h3>Nombre científico</h3>
-<p><i>Artemisia ludoviciana</i></p>
+<h3>Temperatura</h3>
+<p>Se encuentra en regiones con condiciones
+templadas y variaciones estacionales.</p>
 </div>
-
 <div class="tarjeta">
-<h3>Familia</h3>
-<p>Asteraceae</p>
+<h3>Suelo</h3>
+<p>Puede desarrollarse en diferentes tipos
+de suelo con drenaje adecuado.</p>
 </div>
-
 <div class="tarjeta">
-<h3>Tipo de planta</h3>
-<p>Herbácea y aromática.</p>
+<h3>Luz solar</h3>
+<p>Generalmente crece en espacios abiertos
+con buena iluminación.</p>
 </div>
-
 <div class="tarjeta">
-<h3>Color</h3>
-<p>Verde grisáceo o plateado.</p>
+<h3>Agua</h3>
+<p>Algunas poblaciones toleran periodos
+de disponibilidad limitada de agua.</p>
 </div>
 </div>
-
-<h3>Descripción física</h3>
-
-<p>
-El estafiate presenta tallos delgados y ramificados.
-Sus hojas suelen ser alargadas y pueden tener divisiones
-o formas diferentes dependiendo de la variedad.
-Una de sus características más llamativas es el tono
-grisáceo que presentan algunas de sus hojas.
-</p>
-
-<p>
-Sus flores son pequeñas y generalmente presentan
-tonalidades amarillentas. No son grandes ni muy
-llamativas, pero forman agrupaciones que permiten
-identificar la planta durante su floración.
-</p>
-
-<h3>Clasificación científica</h3>
-
-<table>
-<tr><th>Clasificación</th><th>Nombre</th></tr>
-<tr><td>Reino</td><td>Plantae</td></tr>
-<tr><td>División</td><td>Magnoliophyta</td></tr>
-<tr><td>Clase</td><td>Magnoliopsida</td></tr>
-<tr><td>Orden</td><td>Asterales</td></tr>
-<tr><td>Familia</td><td>Asteraceae</td></tr>
-<tr><td>Género</td><td>Artemisia</td></tr>
-<tr><td>Especie</td><td>Artemisia ludoviciana</td></tr>
-</table>
 </section>
 
-<section id="usos">
-<h2>4. Usos tradicionales del estafiate</h2>
-
+<section id="p5">
+<h2>5. Características del tallo</h2>
 <p>
-Uno de los aspectos más importantes del estafiate
-es su utilización en la medicina tradicional mexicana.
-Las comunidades lo han empleado principalmente
-para atender molestias digestivas y otros malestares.
+El tallo del estafiate generalmente es
+erguido y ramificado. Su consistencia es
+herbácea, aunque las partes más antiguas
+pueden endurecerse.
 </p>
-
-<h3>4.1 Problemas digestivos</h3>
-
-<p>
-Tradicionalmente se ha utilizado para el dolor de
-estómago, la indigestión, los cólicos, la sensación
-de inflamación abdominal y la diarrea.
-</p>
-
-<p>
-En la herbolaria se le considera una planta amarga,
-por lo que también se ha relacionado con las prácticas
-tradicionales para estimular el apetito y favorecer
-la digestión.
-</p>
-
-<h3>4.2 Uso relacionado con los parásitos intestinales</h3>
-
-<p>
-En distintas regiones se ha empleado tradicionalmente
-para combatir los parásitos intestinales. Este uso
-forma parte de los conocimientos populares, pero no
-significa que la planta sea un tratamiento comprobado
-para las infecciones parasitarias.
-</p>
-
-<h3>4.3 Molestias respiratorias</h3>
-
-<p>
-También se han registrado usos tradicionales para
-la tos, los resfriados y algunas molestias de garganta.
-En ciertas comunidades se ha utilizado en prácticas
-de herbolaria relacionadas con el cuidado respiratorio.
-</p>
-
-<h3>4.4 Dolores musculares y articulares</h3>
-
-<p>
-Algunas tradiciones mencionan el uso externo del
-estafiate para molestias musculares, articulares y
-reumáticas. Estos usos se relacionan con la aplicación
-tradicional de preparados vegetales.
-</p>
-
-<h3>4.5 Otros usos populares</h3>
-
 <ul>
-<li>Molestias abdominales.</li>
-<li>Empacho, según la medicina tradicional.</li>
-<li>Náuseas y vómitos.</li>
-<li>Malestares relacionados con la digestión.</li>
-<li>Algunas prácticas tradicionales para el cuidado del cuero cabelludo.</li>
-<li>Prácticas de limpieza y protección simbólica.</li>
-</ul>
-
-<div class="destacado">
-<strong>Importante:</strong> Estos son usos documentados
-en la tradición popular. No deben interpretarse como
-tratamientos médicos comprobados.
-</div>
-</section>
-
-<section id="tradicion">
-<h2>5. Importancia cultural en México</h2>
-
-<p>
-El estafiate no solamente representa un recurso vegetal,
-también es parte del patrimonio cultural y de los
-conocimientos tradicionales de México.
-</p>
-
-<p>
-En diferentes comunidades, las personas mayores
-han enseñado a reconocer las plantas, identificar
-sus características y conocer los usos que se les
-han atribuido a lo largo del tiempo.
-</p>
-
-<p>
-Estos conocimientos se transmiten principalmente
-mediante la convivencia familiar, la observación
-de la naturaleza y las prácticas comunitarias.
-</p>
-
-<p>
-En algunas regiones también se le ha relacionado
-con prácticas rituales y ceremoniales. Su aroma
-y su presencia dentro de la herbolaria le han dado
-un significado especial en determinadas tradiciones.
-</p>
-
-<h3>El estafiate y los pueblos indígenas</h3>
-
-<p>
-La planta tiene nombres distintos dependiendo
-de la región y de la lengua de cada comunidad.
-Por ejemplo, se relaciona con el nombre náhuatl
-iztauhyatl y con diversas denominaciones locales.
-</p>
-
-<p>
-La diversidad de nombres demuestra la importancia
-que ha tenido esta especie en las distintas culturas
-y la relación que existe entre las personas y los
-recursos naturales.
-</p>
-</section>
-
-<section id="ciencia">
-<h2>6. Componentes químicos e investigación científica</h2>
-
-<p>
-El estafiate contiene diferentes sustancias naturales
-que forman parte de su composición química.
-Entre ellas se encuentran compuestos aromáticos
-y metabolitos secundarios.
-</p>
-
-<h3>Algunos componentes estudiados</h3>
-
-<ul>
-<li><strong>Alcanfor:</strong> compuesto aromático presente en diversas plantas.</li>
-<li><strong>Limoneno:</strong> sustancia natural que también se encuentra en los cítricos.</li>
-<li><strong>Pineno:</strong> compuesto aromático presente en distintas especies vegetales.</li>
-<li><strong>Lactonas sesquiterpénicas:</strong> grupo de sustancias características del género Artemisia.</li>
-<li><strong>Flavonoides:</strong> compuestos vegetales estudiados por sus distintas actividades biológicas.</li>
-</ul>
-
-<h3>¿Qué investiga la ciencia?</h3>
-
-<p>
-Los investigadores estudian los componentes del
-estafiate para conocer mejor sus propiedades y
-comprender cómo interactúan con diferentes sistemas
-biológicos.
-</p>
-
-<p>
-Algunos estudios experimentales han investigado
-actividades antimicrobianas, antiespasmódicas
-y relacionadas con procesos inflamatorios.
-Sin embargo, los resultados de laboratorio no
-demuestran automáticamente que una preparación
-casera sea eficaz o segura en las personas.
-</p>
-
-<p>
-Por esta razón, todavía es importante realizar
-investigaciones que permitan conocer mejor sus
-posibles aplicaciones y sus riesgos.
-</p>
-</section>
-
-<section>
-<h2>7. ¿Cómo se reconoce en la naturaleza?</h2>
-
-<p>
-El estafiate puede reconocerse por su apariencia
-arbustiva o herbácea, sus hojas de tonalidad verde
-grisácea y su olor característico.
-</p>
-
-<p>
-Es importante observar varias características
-al momento de identificarlo, ya que existen
-otras plantas del género Artemisia que pueden
-tener una apariencia parecida.
-</p>
-
-<ul>
-<li>Hojas de tonalidad gris o verde plateada.</li>
-<li>Aroma herbal intenso.</li>
-<li>Tallos ramificados.</li>
-<li>Flores pequeñas agrupadas.</li>
-<li>Adaptación a diferentes ambientes.</li>
+<li>Puede presentar tonalidades verdes o grisáceas.</li>
+<li>Sostiene las hojas y las flores.</li>
+<li>Transporta agua y nutrientes.</li>
+<li>Permite el crecimiento de nuevas ramas.</li>
 </ul>
 </section>
 
-<section id="cultivo">
-<h2>8. Importancia ambiental y cultivo</h2>
-
+<section id="p6">
+<h2>6. Características de las hojas</h2>
 <p>
-Como otras plantas silvestres, el estafiate forma
-parte de los ecosistemas donde crece. Su presencia
-contribuye a la diversidad vegetal y puede participar
-en las relaciones ecológicas con insectos y otros
-organismos.
+Las hojas son una de las características
+más importantes para reconocer la planta.
+Se presentan de manera alterna y tienen
+formas alargadas o divididas.
 </p>
-
 <p>
-También representa un recurso de interés para
-la conservación de la biodiversidad y para el
-conocimiento de las plantas nativas de América.
+Su color puede ser verde grisáceo o
+blanquecino debido a pequeños pelos
+que cubren su superficie.
 </p>
-
-<h3>Aspectos generales de su cultivo</h3>
-
+<h3>Funciones de las hojas</h3>
 <ul>
-<li>Se adapta a diferentes condiciones ambientales.</li>
-<li>Puede desarrollarse en espacios abiertos.</li>
-<li>Necesita condiciones adecuadas de luz.</li>
-<li>Es importante evitar el exceso de humedad en el suelo.</li>
-<li>Su identificación debe realizarse correctamente antes de cultivarlo.</li>
+<li>Realizan la fotosíntesis.</li>
+<li>Intercambian gases con el ambiente.</li>
+<li>Participan en la regulación del agua.</li>
+<li>Contienen sustancias responsables de parte de su aroma.</li>
 </ul>
+</section>
 
-<h3>Conservación</h3>
-
+<section id="p7">
+<h2>7. Características de las flores</h2>
 <p>
-Es importante aprovechar las plantas de manera
-responsable, evitar la extracción excesiva de
-ejemplares silvestres y conservar los espacios
-naturales donde se desarrollan.
+Las flores del estafiate son pequeñas y se
+agrupan en estructuras llamadas capítulos,
+características de la familia Asteraceae.
+</p>
+<p>
+Pueden presentar tonalidades amarillentas,
+verdosas o pardas. Su función principal es
+participar en la reproducción sexual.
+</p>
+<p>
+Después de la floración pueden formarse
+los frutos que contienen las semillas.
 </p>
 </section>
 
-<section id="precauciones">
-<h2>9. Precauciones y seguridad</h2>
-
+<section id="p8">
+<h2>8. Frutos y semillas</h2>
 <p>
-Aunque el estafiate tiene una larga historia dentro
-de la medicina tradicional, eso no significa que
-su consumo sea seguro para todas las personas.
-La cantidad de sustancias presentes puede variar
-según la especie, el origen y la preparación.
+El estafiate produce frutos pequeños y secos
+conocidos como aquenios o cipselas.
+En su interior se encuentra la semilla que
+puede originar una nueva planta.
 </p>
-
+<h3>Importancia</h3>
 <ul>
-<li>No debe utilizarse para sustituir medicamentos o tratamientos médicos.</li>
-<li>No se recomienda experimentar con preparaciones caseras.</li>
-<li>Debe evitarse su consumo medicinal durante el embarazo o la lactancia sin indicación profesional.</li>
-<li>Los niños no deben consumir plantas medicinales sin orientación de un profesional de salud.</li>
-<li>Las personas con enfermedades o que toman medicamentos deben consultar a un profesional antes de utilizar preparados herbales.</li>
-<li>Ante diarrea persistente, dolor intenso u otros síntomas importantes, se debe buscar atención médica.</li>
+<li>Permiten la reproducción de la especie.</li>
+<li>Favorecen su dispersión.</li>
+<li>Contribuyen a mantener las poblaciones.</li>
 </ul>
-
-<div class="destacado">
-La medicina tradicional es parte de la cultura, pero
-su uso debe acompañarse de información confiable
-y medidas de seguridad.
-</div>
 </section>
 
-<section>
-<h2>10. Beneficios de conservar el conocimiento tradicional</h2>
-
+<section id="p9">
+<h2>9. Características de la raíz</h2>
 <p>
-Conservar los conocimientos relacionados con el
-estafiate permite reconocer la importancia de
-la naturaleza y de las culturas que han aprovechado
-sus recursos durante generaciones.
+La raíz es la estructura encargada de fijar
+la planta al suelo y absorber agua y
+minerales necesarios para su desarrollo.
 </p>
-
 <p>
-Además, estudiar esta planta ayuda a relacionar
-diferentes áreas del conocimiento, como la biología,
-la historia, la química, la medicina y la ecología.
-</p>
-
-<p>
-La investigación científica puede contribuir a
-distinguir los usos tradicionales de aquellos
-efectos que han sido comprobados experimentalmente.
-De esta manera se puede valorar la herbolaria
-sin dejar de lado la seguridad y la evidencia.
+También puede contribuir a almacenar
+reservas y favorecer el rebrote de la planta,
+dependiendo de las condiciones ambientales.
 </p>
 </section>
 
-<section>
-<h2>11. Datos curiosos del estafiate</h2>
+<section id="p10">
+<h2>10. Ciclo de vida</h2>
+<p>
+El estafiate es una planta perenne, por lo que
+puede vivir durante varias temporadas.
+Su desarrollo comprende distintas etapas:
+</p>
+<ol>
+<li>Germinación de la semilla.</li>
+<li>Desarrollo de raíces y tallos.</li>
+<li>Crecimiento de hojas y ramas.</li>
+<li>Formación de flores.</li>
+<li>Producción de frutos y semillas.</li>
+<li>Reposo estacional y posterior rebrote.</li>
+</ol>
+</section>
 
+<section id="p11">
+<h2>11. Composición química</h2>
+<p>
+El estafiate contiene elementos químicos
+necesarios para el funcionamiento de sus
+células y diferentes metabolitos secundarios
+producidos por la planta.
+</p>
+
+<h3>Elementos químicos</h3>
+<p>
+Entre los elementos que forman sus tejidos
+se encuentran:
+</p>
 <div class="tarjetas">
-<div class="tarjeta">
-<h3>🌿 Su aroma</h3>
-<p>Es una planta conocida por su olor intenso y característico.</p>
+<div class="tarjeta"><h3>Carbono (C)</h3><p>Forma parte de los compuestos orgánicos.</p></div>
+<div class="tarjeta"><h3>Hidrógeno (H)</h3><p>Presente en el agua y las moléculas orgánicas.</p></div>
+<div class="tarjeta"><h3>Oxígeno (O)</h3><p>Participa en numerosos procesos celulares.</p></div>
+<div class="tarjeta"><h3>Nitrógeno (N)</h3><p>Forma parte de proteínas y otras moléculas.</p></div>
+<div class="tarjeta"><h3>Potasio (K)</h3><p>Participa en el equilibrio celular.</p></div>
+<div class="tarjeta"><h3>Calcio (Ca)</h3><p>Contribuye a la estructura de los tejidos.</p></div>
+<div class="tarjeta"><h3>Magnesio (Mg)</h3><p>Es fundamental para la clorofila.</p></div>
+<div class="tarjeta"><h3>Fósforo (P)</h3><p>Participa en la transferencia de energía.</p></div>
 </div>
 
-<div class="tarjeta">
-<h3>📜 Su historia</h3>
-<p>Su uso está relacionado con registros históricos de la medicina indígena mexicana.</p>
-</div>
-
-<div class="tarjeta">
-<h3>🌎 Su distribución</h3>
-<p>Se encuentra en distintas regiones de América del Norte.</p>
-</div>
-
-<div class="tarjeta">
-<h3>🧪 Su composición</h3>
-<p>Contiene diferentes compuestos naturales estudiados por la ciencia.</p>
-</div>
-
-<div class="tarjeta">
-<h3>🏵️ Su familia</h3>
-<p>Pertenece a la familia Asteraceae, una de las familias de plantas con flores más diversas.</p>
-</div>
-
-<div class="tarjeta">
-<h3>🇲🇽 Su importancia</h3>
-<p>Es una de las plantas representativas de la herbolaria tradicional mexicana.</p>
-</div>
+<h3>Compuestos vegetales</h3>
+<ul>
+<li>Terpenos y terpenoides.</li>
+<li>Monoterpenos.</li>
+<li>Sesquiterpenos.</li>
+<li>Flavonoides.</li>
+<li>Compuestos fenólicos.</li>
+</ul>
+<div class="aviso">
+La composición química exacta cambia según la región,
+la parte de la planta y las condiciones de crecimiento.
+No se debe interpretar esta información como una
+indicación de seguridad para consumirla.
 </div>
 </section>
 
-<section>
-<h2>12. Conclusión</h2>
-
+<section id="p12">
+<h2>12. Usos tradicionales</h2>
 <p>
-El estafiate es una planta de gran importancia
-para la cultura y la historia de México.
-Sus características botánicas, su aroma y sus
-usos tradicionales lo han convertido en una especie
-reconocida dentro de la herbolaria nacional.
+El estafiate es reconocido por su presencia
+en la medicina tradicional mexicana.
+Diversas comunidades lo han mencionado
+en sus conocimientos sobre el cuidado
+de la salud.
 </p>
-
+<h3>Usos registrados tradicionalmente</h3>
+<ul>
+<li>Malestares digestivos.</li>
+<li>Dolor de estómago.</li>
+<li>Sensación de inflamación.</li>
+<li>Algunas molestias corporales.</li>
+</ul>
 <p>
-A través de su estudio podemos conocer cómo
-las comunidades han aprovechado los recursos
-naturales y cómo esos conocimientos se han
-transmitido de generación en generación.
+Estos usos forman parte de registros culturales
+y no significan que todos hayan sido
+comprobados científicamente.
 </p>
-
-<p>
-También es importante comprender que la tradición
-y la ciencia deben complementarse. Investigar
-el estafiate permite valorar su historia, conocer
-sus componentes y comprender mejor sus posibles
-beneficios y riesgos.
-</p>
-
-<p>
-Cuidar esta planta y conservar los conocimientos
-relacionados con ella significa también proteger
-una parte de la riqueza natural y cultural de México.
-</p>
+<div class="aviso">
+No se recomienda automedicarse ni utilizar
+la planta para sustituir tratamientos médicos.
+</div>
 </section>
 
-<section id="fuentes">
-<h2>13. Fuentes de consulta</h2>
+<section id="p13">
+<h2>13. Investigación científica</h2>
+<p>
+El estafiate es objeto de interés para la
+botánica, la etnobotánica y la fitoquímica.
+Los investigadores estudian su clasificación,
+sus características y los compuestos que
+produce.
+</p>
+<h3>¿Qué se investiga?</h3>
+<ul>
+<li>Identificación de sus sustancias químicas.</li>
+<li>Variación de su composición según la región.</li>
+<li>Relación con el ambiente.</li>
+<li>Conocimientos tradicionales.</li>
+<li>Características de su reproducción.</li>
+</ul>
+</section>
 
+<section id="p14">
+<h2>14. Importancia ecológica y conservación</h2>
+<p>
+El estafiate forma parte de las comunidades
+vegetales de diferentes regiones. Como otras
+plantas silvestres, participa en las relaciones
+entre organismos y en el funcionamiento
+de los ecosistemas.
+</p>
+<h3>¿Cómo protegerlo?</h3>
+<ul>
+<li>Evitar la recolección excesiva.</li>
+<li>Conservar sus espacios naturales.</li>
+<li>Evitar la contaminación del suelo.</li>
+<li>Respetar las poblaciones silvestres.</li>
+<li>Promover el conocimiento de las plantas nativas.</li>
+</ul>
+</section>
+
+<section id="p15">
+<h2>15. Fuentes bibliográficas</h2>
 <p>Para ampliar la información puedes consultar:</p>
-
 <ul>
-<li>
-<a href="https://www.gob.mx/cms/uploads/attachment/file/568378/guia-ilustrada-de-plantas-medicinales-valle-de-mexico-inpi.pdf" target="_blank">
-Guía ilustrada de plantas medicinales del Valle de México – INPI.
-</a>
-</li>
-
-<li>
-<a href="https://enciclovida.mx/especies/210309-artemisia-ludoviciana-var-mexicana" target="_blank">
-EncicloVida – CONABIO.
-</a>
-</li>
-
-<li>
-<a href="https://www.scielo.org.mx/scielo.php?pid=S2007-42982021000300455&script=sci_arttext" target="_blank">
-Investigación sobre la familia Asteraceae y la etnofarmacología en México.
-</a>
-</li>
-
-<li>
-<a href="https://dili.inpi.gob.mx/wp-content/uploads/2024/08/Libro-Tlayeyecolpahtli-plantas_sanadoras-INPI.pdf" target="_blank">
-Tlayeyecolpahtli: Plantas sanadoras – INPI.
-</a>
-</li>
-
-<li>
-<a href="https://rtraslacion.udg.mx/index.php/rtraslacion/article/view/75" target="_blank">
-Universidad de Guadalajara: Estafiate, entre la memoria familiar y la investigación científica.
-</a>
-</li>
+<li><a href="https://www.conabio.gob.mx/" target="_blank">CONABIO</a>.</li>
+<li><a href="https://powo.science.kew.org/" target="_blank">Plants of the World Online - Kew</a>.</li>
+<li><a href="https://www.gbif.org/" target="_blank">Global Biodiversity Information Facility</a>.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/" target="_blank">NCBI - Publicaciones científicas</a>.</li>
+<li><a href="https://commons.wikimedia.org/wiki/Category:Artemisia_ludoviciana" target="_blank">Fotografías de Artemisia ludoviciana</a>.</li>
 </ul>
+<h3>Conclusión</h3>
+<p>
+El estafiate es una planta de gran interés
+botánico y cultural. Su estudio permite
+conocer mejor la diversidad vegetal de México,
+sus características naturales y la importancia
+de conservar los conocimientos tradicionales.
+</p>
 </section>
 
 </main>
 
 <footer>
-<h2 style="color:white">EL ESTAFIATE</h2>
-<p>Conocimiento tradicional, naturaleza y cultura mexicana.</p>
-<p>Proyecto educativo | 2026</p>
+<h2 style="color:white">ESTAFIATE</h2>
+<p>Artemisia ludoviciana</p>
+<p>Enciclopedia botánica · Proyecto educativo</p>
+<a href="#inicio" style="color:white">Volver al inicio ↑</a>
 </footer>
 
 </body>
-</html>
+  </html>
+  
